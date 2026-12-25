@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Greco Leonberg</title>
+<meta name="description" content="Griechische Mittagspause in Leonberg: Gyros und Souvlaki. Römerstraße 7-9, Mo bis Fr 11 bis 18 Uhr, Sa 11 bis 16 Uhr. Telefon 01525 4617382.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c78e1">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{color-scheme:light;--blau:#0b4fc4;--tief:#08286e;--weiss:#fff;--sonne:#ffd23c;--pink:#e0307a;--pad:clamp(18px,5vw,72px);--hi:#1c78e1;--lo:#aae2fa;--am:#fff}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--blau);color:var(--tief);font:17px/1.55 Commissioner,"Trebuchet MS",sans-serif;overflow-x:clip}
+body.wait{overflow:hidden}
+h1,h2,h3,.disp{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:850;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,66px)}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:99px;background:var(--sonne);color:var(--tief);font:800 17px/1.1 Commissioner,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn.w{background:#fff}.btn.p{background:var(--pink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Ladebildschirm: Sonne steigt aus dem Meer */
+#load{position:fixed;inset:0;z-index:50;overflow:hidden;background:linear-gradient(#4b3b9c,#ff8f6b 70%);transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 60%)}
+#load.done{clip-path:circle(0 at 50% 60%);pointer-events:none}
+#load i{position:absolute;left:50%;top:62%;width:min(46vw,300px);aspect-ratio:1;border-radius:50%;background:var(--sonne);transform:translate(-50%,calc(20% - var(--p,0)*92%));transition:transform .5s ease-out}
+#load svg{position:absolute;left:-10%;width:120%;top:66%;height:40%}
+#load svg path{animation:sw 3s ease-in-out infinite alternate}#load svg path:nth-child(2){animation-direction:alternate-reverse}
+@keyframes sw{to{transform:translateX(-60px)}}
+#load p{position:absolute;inset:auto 0 9%;text-align:center;color:#fff;font-size:clamp(34px,7vw,72px)}
+#load img{position:absolute;top:62%;width:130px;left:calc(8% + var(--p,0)*70%);transition:left .5s ease-out}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:12px var(--pad);color:#fff;transition:background .3s}
+header.solid{background:var(--blau)}
+header b{font-size:26px}header b a{text-decoration:none}
+nav{display:flex;gap:22px;margin-left:auto}nav a{text-decoration:none;font-weight:700;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+header .btn{min-height:44px;padding:8px 20px}
+
+/* Szene */
+.trip{height:230vh;position:relative}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(var(--hi),var(--lo) 78%)}
+.sun{position:absolute;width:clamp(110px,15vw,210px);aspect-ratio:1;border-radius:50%;background:var(--sonne);left:0;top:0;will-change:transform}
+.vil{position:absolute;right:-3%;bottom:13%;width:min(70%,124vh);will-change:transform}
+.vil{clip-path:polygon(4% 0,100% 0,100% 100%,0 100%,.6% 93%,1.7% 88%,1.2% 82%,2.7% 76%,2.2% 70%,4% 65%)}.vil img{width:100%}.vil .shade{position:absolute;inset:0;background:#4a2f8f;opacity:0;mix-blend-mode:multiply;-webkit-mask:url(assets/village.webp) center/100% 100%;mask:url(assets/village.webp) center/100% 100%}
+.win{position:absolute;width:.85%;aspect-ratio:.8;background:#ffdf7a;opacity:0}
+.sea{position:absolute;inset:auto 0 0;width:100%;height:21%}
+.boat{position:absolute;bottom:12%;left:0;width:clamp(150px,19vw,290px);will-change:transform;cursor:pointer;border:0;background:none;padding:0}
+.gull{position:absolute;width:clamp(70px,8vw,120px);top:0;left:0;will-change:transform}
+.hello{position:absolute;z-index:2;left:var(--pad);top:clamp(84px,13vh,150px);width:min(620px,88vw);color:#fff}
+.hello h1{font-size:clamp(48px,7vw,112px);line-height:.92}
+.hello p{margin:16px 0 20px;font-size:clamp(18px,1.5vw,21px);max-width:27ch;font-weight:550}
+.stat{display:inline-block;background:#fff;color:var(--tief);padding:8px 16px;border-radius:99px;font-weight:750;margin-bottom:18px}
+.eve{position:absolute;left:var(--pad);top:clamp(92px,15vh,170px);width:min(560px,88vw);color:#fff;opacity:0;pointer-events:none}
+.eve h2{font-size:clamp(44px,7vw,96px)}.eve p{margin-top:16px;font-size:20px;max-width:32ch}
+
+/* Postkarten */
+.post{background:var(--sonne);padding:clamp(60px,9vw,120px) var(--pad);position:relative;overflow:hidden}
+.post>p{margin:14px 0 40px;max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.card{perspective:1300px;aspect-ratio:3/4.3;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left;transform:rotate(var(--r))}
+.card span.in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.card[aria-pressed=true] .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:10px solid #fff;box-shadow:0 10px 0 #d99f0033;overflow:hidden;display:flex;flex-direction:column}
+.f{background:var(--c)}.f img{width:112%;max-width:none;margin:auto -6%;max-height:62%;object-fit:contain}
+.f strong{font-size:clamp(24px,2.3vw,34px);line-height:1;color:#fff;padding:16px 14px 0;font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 100;hyphens:auto}
+.f small{font-size:16px;color:#fff;padding:0 14px 14px;font-weight:650}
+.b{transform:rotateY(180deg);padding:14px;gap:12px;font-size:16px}
+.stamp{align-self:flex-end;width:70px;height:84px;background:var(--c);color:#fff;display:grid;place-items:center;text-align:center;font-weight:850;font-size:20px;line-height:1.05;outline:3px dotted #fff;outline-offset:-5px}
+.b strong{font-size:22px;line-height:1.1}.b em{font-style:normal;margin-top:auto;border-top:2px solid var(--blau);padding-top:8px;font-weight:650}
+.also{margin-top:46px;display:flex;flex-wrap:wrap;gap:10px 30px;font-weight:800;font-size:clamp(20px,2.2vw,28px);list-style:none;padding:0}
+.also li{display:flex;gap:10px;align-items:center}.also svg{width:34px;height:34px}
+.lem{position:absolute;right:-50px;top:-60px;width:clamp(170px,24vw,360px);transform-origin:80% 0;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+
+/* Griechisch */
+.greek{background:#fff;padding:clamp(60px,9vw,120px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,6vw,90px);align-items:center}
+.greek .l p{margin:16px 0 0;max-width:42ch}
+.taverna{position:relative;margin-top:34px;height:300px}.taverna img{position:absolute;bottom:0}.taverna .ch{height:100%;left:0}.taverna .va{height:78%;right:4%}
+.cat{position:absolute;border:0;background:none;padding:0;cursor:pointer;width:200px;bottom:0;left:40%;transform-origin:50% 100%}.cat img{position:static;width:100%;animation:br 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes br{50%{transform:scaleY(1.035)}}
+.cat output{position:absolute;bottom:102%;left:46%;background:var(--pink);color:#fff;font-weight:800;padding:8px 16px;border-radius:18px 18px 18px 2px;white-space:nowrap;opacity:0;transition:opacity .2s}.cat.on output{opacity:1}
+.words{display:grid;border-top:3px solid var(--blau)}
+.words button{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 44px;gap:14px;align-items:center;border:0;border-bottom:3px solid var(--blau);background:none;color:var(--blau);font:inherit;text-align:left;padding:14px 4px;cursor:pointer;transition:background .2s,padding .2s}
+.words button:hover,.words button.on{background:var(--blau);color:#fff;padding-left:16px}
+.words strong{font-size:clamp(23px,2.9vw,40px);line-height:1.05;font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 100}
+.words span{line-height:1.25;color:var(--tief)}.words button:hover span,.words button.on span{color:#fff}
+.words svg{width:36px}
+
+/* Film */
+.film{position:relative;background:var(--tief);color:#fff}
+.film video{display:block;width:100%;height:min(82vh,56vw);min-height:380px;object-fit:cover}
+.film div{position:absolute;left:var(--pad);top:clamp(24px,5vw,64px);max-width:min(560px,86vw)}
+
+/* Fährticket */
+.ferry{background:var(--pink);padding:clamp(60px,9vw,120px) var(--pad);color:#fff}
+.ferry>p{margin:14px 0 34px;max-width:48ch}
+.ticket{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);max-width:1180px;margin:auto;color:var(--tief);filter:drop-shadow(0 12px 0 #a81c56)}
+.t1,.t2{background:#fff;padding:clamp(20px,3.4vw,42px)}
+.t1{-webkit-mask:radial-gradient(circle 16px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 16px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.t2{border-left:4px dashed var(--pink);background:var(--sonne);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.fromto{display:flex;align-items:center;gap:16px;font-weight:850;font-size:clamp(24px,3.6vw,46px);line-height:1;font-variation-settings:"FLAR" 100,"VOLM" 100}
+.fromto svg{flex:1;height:44px;min-width:40px}
+.dd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:28px 0 20px}
+.dd button{border:0;background:#e3eefc;color:var(--tief);min-height:50px;font:800 17px Commissioner,sans-serif;cursor:pointer;border-radius:8px}.dd button[aria-pressed=true]{background:var(--blau);color:#fff}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.info b{display:block;font-size:clamp(22px,2.6vw,34px);line-height:1.1;font-weight:850}
+.t2 .n{font-size:30px;font-weight:850;line-height:1.05}
+
+/* Hafen */
+.port{background:var(--blau);color:#fff;padding:clamp(60px,9vw,120px) var(--pad) 0;position:relative;overflow:hidden}
+.port .g{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,6vw,90px)}
+.port address{white-space:nowrap;font-style:normal;font-size:clamp(30px,4.4vw,58px);font-weight:850;line-height:1.05;margin:18px 0 26px;font-variation-settings:"FLAR" 100,"VOLM" 100}
+.port ul{list-style:none;padding:0;display:grid;gap:18px}.port li{display:flex;gap:16px;align-items:center;font-size:19px;font-weight:650}.port li svg{width:48px;height:48px;flex:none;color:var(--sonne)}
+.port .v{display:block;margin:70px calc(var(--pad)*-1) -6%;width:calc(100% + 2*var(--pad));max-width:none}
+footer{background:var(--tief);color:#fff;padding:28px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:10px 26px;position:relative}footer span{margin-right:auto}
+svg.i{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}.cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(270px,74vw);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:12px var(--pad) 26px}.card{scroll-snap-align:center}
+ .greek,.ticket,.port .g{grid-template-columns:minmax(0,1fr)}.t2{border-left:0;border-top:4px dashed var(--pink)}.t1{-webkit-mask:none;mask:none}.vil{right:-16%;bottom:14%;width:min(150vw,78vh)}.lem{width:150px;top:-40px;right:-40px}.post h2{padding-right:70px}}
+@media(max-width:520px){.info{grid-template-columns:1fr 1fr}.cat{width:150px;left:36%}.taverna{height:220px}.words button{grid-template-columns:minmax(0,1fr) 40px}.words span{grid-row:2}.words svg{grid-row:1/3;grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.trip{height:100svh}}
+</style>
+</head>
+<body class="wait">
+<div id="load" role="status" aria-label="Seite lädt"><i></i><img src="assets/boat.webp" alt=""><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path fill="#1c5fd0" d="M-80 40Q-20 0 40 40T160 40T280 40T400 40T520 40T640 40T760 40T880 40T1000 40T1120 40T1240 40T1360 40V400H-80Z"/><path fill="#0b3f9f" d="M-80 100Q0 60 80 100T240 100T400 100T560 100T720 100T880 100T1040 100T1200 100T1360 100V400H-80Z"/></svg><p class="disp" id="lt">Kaliméra</p></div>
+
+<header id="top"><b class="disp"><a href="#start">El Greco</a></b><nav><a href="#karte">Karte</a><a href="#griechisch">Griechisch</a><a href="#zeiten">Zeiten</a><a href="#hafen">Anfahrt</a></nav><a class="btn" data-tel>Anrufen</a></header>
+<main>
+<section class="trip" id="start"><div class="scene" id="scene">
+<div class="sun" id="sun"></div><img class="gull" id="g1" src="assets/gull.webp" alt=""><img class="gull" id="g2" src="assets/gull.webp" alt="">
+<div class="vil" id="vil"><img src="assets/village.webp" alt="Gemaltes griechisches Hafendorf mit blauen Kuppeln"><div class="shade" id="shade"></div></div>
+<svg class="sea" id="sea" preserveAspectRatio="none" viewBox="0 0 1200 200" aria-hidden="true"><path/><path/><path/><path/></svg>
+<button class="boat" id="boat" aria-label="Boot anstupsen"><img src="assets/boat.webp" alt=""></button>
+<div class="hello" id="hello"><div class="stat" data-status></div><h1 id="gr">Kaliméra, Leonberg!</h1><p>Zwei Wochen Kreta sind gerade nicht drin? Eine Mittagspause in der Römerstraße schon.</p><div class="row"><a class="btn" data-tel>01525 4617382</a><a class="btn w" data-maps>Route</a></div></div>
+<div class="eve" id="eve"><h2>So schnell ist der Tag um.</h2><p>Um 18 Uhr machen wir zu, samstags schon um 16 Uhr.</p></div>
+</div></section>
+
+<section class="post" id="karte"><img class="lem" src="assets/lemons.webp" alt=""><h2>Grüße aus der Küche</h2><p>Dreh die Postkarten um, hinten steht, was drin ist.</p><div class="cards" id="cards"></div><ul class="also" id="also"></ul></section>
+
+<section class="greek" id="griechisch"><div class="l"><h2>Bestell doch mal auf Griechisch</h2><p>Tipp auf einen Satz und hör ihn dir an. Auf Deutsch bestellen klappt natürlich genauso.</p><div class="taverna"><img class="ch" src="assets/chair.webp" alt=""><img class="va" src="assets/vase.webp" alt=""><button class="cat" id="cat" aria-label="Katze streicheln"><output id="miau">Miau</output><img src="assets/cat.webp" alt="Schlafende rote Katze"></button></div></div><div class="words" id="words"></div></section>
+
+<section class="film"><video src="assets/hafen.mp4" poster="assets/hafen.jpg" muted loop playsinline preload="metadata" id="film" aria-label="Animierter Hafen von morgens bis abends"></video></section>
+
+<section class="ferry" id="zeiten"><h2>Dein Ticket in den Süden</h2><p>Such dir einen Tag aus. Die Überfahrt dauert so lange, wie du nach Leonberg brauchst.</p>
+<div class="ticket"><div class="t1"><div class="fromto"><span>Hunger</span><svg class="i" viewBox="0 0 200 44" preserveAspectRatio="xMidYMid meet"><path stroke-dasharray="2 9" d="M4 30Q100-14 196 30"/><path d="M84 18h34l-7 12H92zM101 18V4l12 10"/></svg><span>El Greco</span></div><div class="dd" id="dd"></div><div class="info"><div>Ab<b id="ab"></b></div><div>Bis<b id="bis"></b></div><div>Zahlung<b>Bar</b></div></div></div>
+<div class="t2"><p class="n" id="tn" aria-live="polite"></p><a class="btn p" data-tel>Platz? Pita? Anrufen</a></div></div></section>
+
+<section class="port" id="hafen"><div class="g"><div><h2>Anlegestelle</h2><address>Römerstraße 7-9<br>71229 Leonberg</address><div class="row"><a class="btn" data-maps>Route starten</a><a class="btn w" data-tel>01525 4617382</a><a class="btn w" href="https://www.instagram.com/elgreco_leonberg" target="_blank" rel="noopener">Instagram</a></div></div><ul id="facts"></ul></div><img class="v" src="assets/village.webp" alt="" loading="lazy"></section>
+</main>
+<footer><span>El Greco, Römerstraße 7-9, 71229 Leonberg<br>Gestaltungsentwurf, Bilder sind Beispiele</span><a href="https://el-greco-leonberg.eatbu.com/?lang=de" target="_blank" rel="noopener">Impressum</a><a href="https://website.dish.co/privacywebsite/data?id=1260290&amp;standalone=TRUE&amp;lang=de" target="_blank" rel="noopener">Datenschutz</a></footer>
+
+<script src="assets/elgreco.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), calm = EG.calm; EG.bind(); setInterval(EG.bind, 30000);
+const hr = EG.now().getHours(), hi = hr < 12 ? 'Kaliméra' : hr < 18 ? 'Yássou' : 'Kalispéra';
+$('gr').textContent = hi + ', Leonberg!'; $('lt').textContent = hi;
+const t0 = performance.now();
+EG.preload(['village', 'boat', 'gull', 'i-pita', 'i-gyros', 'i-souvlaki', 'i-pommes', 'lemons', 'cat'].map(n => `assets/${n}.webp`), p => $('load').style.setProperty('--p', p)).then(() => setTimeout(() => { $('load').classList.add('done'); document.body.classList.remove('wait'); }, calm ? 0 : Math.max(300, 1900 - (performance.now() - t0))));
+addEventListener('scroll', () => $('top').classList.toggle('solid', scrollY > innerHeight * 1.25), { passive: true });
+
+/* Tagesverlauf */
+{
+  const K = [[0, [28, 120, 225], [170, 226, 250], 0], [.45, [36, 104, 214], [255, 221, 160], .06], [.75, [96, 62, 168], [255, 128, 92], .42], [1, [38, 30, 104], [214, 96, 130], .62]];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const sc = $('scene'), paths = [...$('sea').children], wins = [];
+  for (const [x, y] of [[57.5, 55], [63, 47], [71, 56], [80.5, 33], [88, 41], [46, 62], [35, 60], [24, 70], [76, 70], [91, 62]]) { const w = document.createElement('i'); w.className = 'win'; w.style.left = x + '%'; w.style.top = y + '%'; $('vil').append(w); wins.push(w); }
+  let p = 0, mx = 0, my = 0, sx = 0, sy = 0, push = 0, vis = true, bx = null;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  $('boat').onclick = () => { push = 1; };
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(sc);
+  const wave = (a, k, s, t, y) => { let d = `M0 200L0 ${y}`; for (let x = 0; x <= 1200; x += 30) d += `L${x} ${(y + Math.sin(x * k + t * s) * a + Math.sin(x * k * 2.3 - t * s * .7) * a * .4).toFixed(1)}`; return d + 'L1200 200Z'; };
+  const draw = ms => {
+    if (vis) {
+      const t = calm ? 0 : ms / 1000, W = sc.clientWidth, H = sc.clientHeight;
+      const target = calm ? 0 : Math.max(0, Math.min(1, scrollY / (H * 1.25))); p += (target - p) * .12; sx += (mx - sx) * .05; sy += (my - sy) * .05;
+      let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++; const f = Math.max(0, Math.min(1, (p - K[i][0]) / (K[i + 1][0] - K[i][0]))), a = mix(K[i][1], K[i + 1][1], f), b = mix(K[i][2], K[i + 1][2], f);
+      sc.style.setProperty('--hi', `rgb(${a})`); sc.style.setProperty('--lo', `rgb(${b})`);
+      const dark = K[i][3] + (K[i + 1][3] - K[i][3]) * f; $('shade').style.opacity = dark; wins.forEach((w, n) => w.style.opacity = p > .62 + n * .03 ? 1 : 0);
+      const s = $('sun').offsetWidth; $('sun').style.transform = `translate(${W * ((W < 900 ? .82 : .56) - p * (W < 900 ? .55 : .36)) - s / 2 + sx * -18}px,${H * (.13 + p * p * .78) - s / 4 + sy * -14}px)`; $('sun').style.background = `rgb(${mix([255, 210, 60], [255, 96, 60], Math.min(1, p * 1.2))})`;
+      $('vil').style.transform = `translate(${sx * -26}px,${p * 26 + sy * -8}px)`;
+      const base = mix([18, 104, 214], [52, 34, 120], p); paths.forEach((q, n) => { q.setAttribute('d', wave(7 + n, .011 + n * .0025, (n % 2 ? -1 : 1) * (1 + n * .25), t, 24 + n * 42)); q.setAttribute('fill', `rgb(${base.map(v => Math.round(v * (1 - n * .14)))})`); });
+      push *= .97; const bw = $('boat').offsetWidth; bx = W * (.05 + p * .62) + Math.sin(t * .3) * 14 + push * 60; $('boat').style.transform = `translate(${Math.min(W - bw * .8, bx) + sx * 20}px,${Math.sin(t * 1.4) * 6 - push * 34 * Math.abs(Math.sin(t * 9))}px) rotate(${Math.sin(t * 1.1) * 2.2 + push * Math.sin(t * 14) * 12}deg)`;
+      [['g1', .045, .22, 0], ['g2', .03, .32, .55]].forEach(([id, v, y, o]) => { const u = ((t * v + o) % 1.25) - .15; $(id).style.transform = `translate(${W * u}px,${H * y + Math.sin(t * 1.3 + o * 9) * 22}px) scale(${o ? .65 : 1}) rotate(${Math.sin(t * 1.3 + o * 9) * -7}deg)`; });
+      $('hello').style.opacity = Math.max(0, 1 - p * 3.2); $('hello').style.transform = `translateY(${p * -120}px)`; $('hello').style.visibility = p > .32 ? 'hidden' : ''; $('eve').style.opacity = Math.max(0, Math.min(1, (p - .6) * 4));
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+}
+
+/* Postkarten */
+{
+  const D = [['Gyros Pita', 'i-pita', '#0b4fc4', 'auf die Hand', 'Gyros vom Spieß, Pommes, Tomate, Zwiebeln und Tzatziki, eingewickelt in warme Pita.', 'Γύρος', '-1.6deg'], ['Gyros&shy;teller', 'i-gyros', '#e0307a', 'mit Pommes', 'Viel Gyros, Pommes und ein Schälchen Tzatziki. Für die lange Mittagspause.', 'Γεια', '1.2deg'], ['Souvlaki-Teller', 'i-souvlaki', '#0a8fb5', 'mit Hähnchen', 'Neu im Sortiment: Hähnchenspieße vom Grill als ganzer Teller.', '12 €', '-.8deg'], ['Souvlaki Pita', 'i-pita', '#f0641e', 'mit Hähnchen', 'Neu im Sortiment: Hähnchen-Souvlaki, eingewickelt in warme Pita.', 'Νέο', '1.8deg']];
+  $('cards').innerHTML = D.map(d => `<button class="card" aria-pressed="false" style="--c:${d[2]};--r:${d[6]}"><span class="in"><span class="f"><strong>${d[0]}</strong><img src="assets/${d[1]}.webp" alt=""><small>${d[3]}</small></span><span class="b"><span class="stamp">${d[5]}</span><strong>${d[0]}</strong>${d[4]}<em>An: dich<br>Römerstraße 7-9<br>71229 Leonberg</em></span></span></button>`).join('');
+  $('cards').onclick = e => { const c = e.target.closest('.card'); if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); };
+  const ic = { Pommes: 'M10 18h20l-3 20H13zM13 18V6M20 18V3M27 18V7', Currywurst: 'M5 24c3 10 27 10 30 0M10 20l4-9 7 3-3 7M22 21l4-9 6 3-3 7', Burger: 'M6 17c0-14 28-14 28 0zM5 23h30M8 29h24v5H8z', Salat: 'M5 20h30c0 19-30 19-30 0zM12 20c-2-9 6-12 9-5 3-8 11-4 9 5', Vegetarisches: 'M8 34C5 15 17 7 34 7c1 17-7 26-22 23M8 34c4-10 10-14 16-17', Getränke: 'M11 12h18l-3 25H14zM20 12V4h7' };
+  $('also').innerHTML = Object.entries(ic).map(([n, d]) => `<li><svg class="i" viewBox="0 0 40 40"><path d="${d}"/></svg>${n}</li>`).join('');
+}
+
+/* Griechisch zum Anhören */
+{
+  const W = [['Yássou', 'Γειά σου', 'Hallo'], ['Mía píta gýros, parakaló', 'Μία πίτα γύρος, παρακαλώ', 'Einmal Gyros Pita, bitte'], ['Me apó óla', 'Με απ’ όλα', 'Mit allem'], ['Chorís kremmýdi', 'Χωρίς κρεμμύδι', 'Ohne Zwiebel'], ['Efcharistó', 'Ευχαριστώ', 'Danke'], ['Kalí órexi', 'Καλή όρεξη', 'Guten Appetit']];
+  $('words').innerHTML = W.map((w, i) => `<button data-i="${i}"><strong>${w[0]}</strong><span>${w[2]}<br><span lang="el">${w[1]}</span></span><svg class="i" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15h7l9-8v26l-9-8H6zM28 14c4 4 4 8 0 12M32 9c8 7 8 15 0 22"/></svg></button>`).join('');
+  $('words').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; [...$('words').children].forEach(x => x.classList.toggle('on', x === b));
+    if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const vo = speechSynthesis.getVoices(), el = vo.find(v => v.lang.startsWith('el')), w = W[b.dataset.i];
+    const u = new SpeechSynthesisUtterance(el ? w[1] : w[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '')); u.lang = el ? 'el-GR' : 'de-DE'; if (el) u.voice = el; u.rate = .85; speechSynthesis.speak(u);
+  };
+  let n = 0, to; const say = ['Miau', 'Noch fünf Minuten …', 'Hast du Gyros dabei?', 'Prrrrr']; $('cat').onclick = () => { $('miau').textContent = say[n++ % say.length]; $('cat').classList.add('on'); clearTimeout(to); to = setTimeout(() => $('cat').classList.remove('on'), 1900); };
+}
+new IntersectionObserver(e => { const v = $('film'); e[0].isIntersecting && !calm ? v.play().catch(() => 0) : v.pause(); }, { threshold: .2 }).observe($('film'));
+
+/* Ticket */
+{
+  let day = EG.now().getDay();
+  $('dd').innerHTML = EG.WEEK.map(d => `<button data-d="${d}">${EG.DAYS[d].slice(0, 2)}</button>`).join('');
+  const draw = () => { const h = EG.HOURS[day]; $('ab').textContent = h ? h[0] + ':00' : 'Pause'; $('bis').textContent = h ? h[1] + ':00' : 'Pause'; $('tn').textContent = h ? `${EG.DAYS[day]}, ${h[1] - h[0]} Stunden Griechenland` : 'Sonntag bleibt das Boot im Hafen'; [...$('dd').children].forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === day)); };
+  $('dd').onclick = e => { const b = e.target.closest('button'); if (b) { day = +b.dataset.d; draw(); } }; draw();
+}
+$('facts').innerHTML = [['Tische im Außenbereich', 'M4 18L24 6l20 12zM24 18v26M12 44V32h8M36 44V32h-8'], ['Parkplätze am Laden', 'M8 6h32v36H8zM19 34V14h7c9 0 9 12 0 12h-7'], ['Alles auch zum Mitnehmen', 'M10 16h28l-3 28H13zM17 16c0-14 14-14 14 0'], ['Nur Barzahlung', 'M4 12h40v24H4zM24 18a6 6 0 100 12 6 6 0 000-12z']].map(f => `<li><svg class="i" viewBox="0 0 48 48"><path d="${f[1]}"/></svg>${f[0]}</li>`).join('');
+}
+</script>
+</body>
+</html>
